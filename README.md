@@ -130,7 +130,7 @@ pda-math-recognizer/
 ├── DESIGN.md                # Definisi formal 7-tuple, tabel transisi δ, verifikasi manual, & Mermaid
 ├── automata.py              # Lexer manual (tanpa regex/eval) + Engine PDA Infix & Postfix
 ├── test_automata.py         # Unit test kasus valid, invalid, edge cases, & lintas notasi
-├── demo_automata.ipynb      # Notebook demo (widget input + tabel trace)
+├── demo_automata.ipynb      # Notebook demo (perbandingan lintas notasi + tabel trace)
 ├── requirements.txt         # Dependensi minimal untuk notebook demo
 ├── diagrams/                # Diagram PDA (PNG, SVG, & Mermaid .mmd)
 └── README.md                # Dokumentasi lengkap repositori
@@ -163,7 +163,7 @@ py automata.py
 ```powershell
 py -m jupyter notebook demo_automata.ipynb
 ```
-Jalankan seluruh cell dari atas ke bawah (*Run All*). Bagian akhir menyediakan widget interaktif (`ipywidgets`) serta cell fallback berbasis `input()` standar.
+Jalankan seluruh cell dari atas ke bawah (*Run All*). Untuk menguji ekspresi bebas secara live, cukup ubah argumen string pada `validate_infix(...)`, `validate_postfix(...)`, atau `show_both(...)` lalu tekan `Shift + Enter`.
 
 ---
 
