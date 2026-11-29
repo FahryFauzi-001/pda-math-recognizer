@@ -5,6 +5,8 @@ Implementasi **Pushdown Automaton (PDA)** sebagai **automata recognizer (validat
 Seluruh pipeline dibangun secara bersih dari nol (**tanpa regex/`re` dan tanpa `eval()`**):
 `Input String → Lexer Manual → Engine PDA (Infix / Postfix) → ACCEPTED / REJECTED + Tabel Trace`
 
+**Link Repository:** https://github.com/FahryFauzi-001/pda-math-recognizer
+
 ---
 
 ## 1. Anggota Kelompok
@@ -222,12 +224,10 @@ Jalankan seluruh cell dari atas ke bawah (*Run All*). Bagian akhir menyediakan w
 
 ## 7. Lampiran Penggunaan AI
 
-Sesuai ketentuan keterbukaan penggunaan AI dalam pengerjaan tugas, seluruh tahapan bantuan AI, verifikasi manual kelompok, serta bukti tangkapan layar (*screenshot*) dicatat pada tabel berikut dan disimpan di folder [screenshots/](screenshots/README.md).
+Sesuai ketentuan keterbukaan penggunaan AI dalam pengerjaan tugas, bantuan AI difokuskan pada formalisasi desain dari ide kelompok, inisialisasi struktur proyek, serta generasi kode program dan pengujian. Penyusunan dokumentasi `README.md` dan laporan akhir `laporan_pda_automata.pdf` dilakukan secara mandiri oleh kelompok berdasarkan hasil verifikasi tersebut. Bukti tangkapan layar (*screenshot*) tiap tahap disimpan di folder [screenshots/](screenshots/README.md).
 
-| No | Tahap / Topik | Ringkasan Prompt yang Digunakan | Output & Verifikasi Kelompok | File Screenshot |
+| No | Tahap | Peran Kelompok & Ringkasan Prompt | Output & Verifikasi Kelompok | File Screenshot |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | Desain Formal PDA | Menyusun 7-tuple, tabel transisi standar $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid untuk PDA Infix & Postfix | Diverifikasi kesesuaian 1-simbol puncak stack & helper state (`q_pop`, `q_check`) di `DESIGN.md` | `screenshots/01_desain_formal.png` |
-| 2 | Implementasi Core & Unit Test | Implementasi lexer manual (tanpa `re`/`eval`), engine PDA 1-to-1 dengan `DESIGN.md`, serta unit test valid/invalid/lintas notasi | Diverifikasi 18/18 test suite PASS (`py -m unittest -v test_automata.py`) | `screenshots/02_core_dan_unittest.png` |
-| 3 | Notebook Demo | Pembuatan `demo_automata.ipynb` (tabel perbandingan, step-by-step trace, widget `ipywidgets`, & fallback `input()`) + `requirements.txt` | Diverifikasi seluruh 11 cell berjalan 0 error (*Run All*) | `screenshots/03_demo_notebook.png` |
-| 4 | Diagram & Dokumentasi Repo | Ekspor diagram PNG/SVG bersih (`diagrams/`) serta penyusunan `README.md` selaras komponen laporan | Diverifikasi visual diagram bebas tumpuk & struktur repo rapi | `screenshots/04_diagram_dan_readme.png` |
-| 5 | Penyusunan Laporan Akhir | Kompilasi laporan final `laporan_pda_automata.pdf` beserta lampiran screenshot | Review akhir isi laporan & identitas anggota kelompok | `screenshots/05_laporan_pdf.png` |
+| 1 | Penyampaian Ide & Formalisasi Desain PDA | Kelompok menentukan ide & batasan sistem (PDA Infix & Postfix, operator biner `+ - * / ^` tanpa unary, $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$, peran stack, tanpa regex/eval) lalu meminta penyusunan 7-tuple, tabel transisi $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid | Diverifikasi kesesuaian aturan 1-simbol puncak stack & helper state (`q_pop`, `q_check`) pada `DESIGN.md` serta diagram di `diagrams/` | `screenshots/01_ide_dan_desain.png` |
+| 2 | Pembuatan Struktur Proyek | Kelompok memberikan rancangan pohon direktori proyek `pda-math-recognizer/` dan spesifikasi grammar/token, lalu meminta pembuatan kerangka struktur folder dan file sesuai desain | Diverifikasi susunan folder (`automata.py`, `test_automata.py`, `demo_automata.ipynb`, `diagrams/`, `screenshots/`) sesuai rencana | `screenshots/02_struktur_proyek.png` |
+| 3 | Generasi Kode Program, Unit Test, & Demo | Meminta implementasi lexer manual + engine PDA 1-to-1 dengan `DESIGN.md` (`automata.py`), unit test (`test_automata.py`), serta notebook demo (`demo_automata.ipynb` & `requirements.txt`) | Diverifikasi bebas `re`/`eval` (AST check), 18/18 unit test PASS, dan 11 cell notebook berjalan 0 error (*Run All*) | `screenshots/03_generasi_kode_dan_demo.png` |
