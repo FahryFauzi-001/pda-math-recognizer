@@ -165,7 +165,7 @@ py -m jupyter notebook demo_automata.ipynb
 ```
 Jalankan seluruh cell dari atas ke bawah (*Run All*). Untuk menguji ekspresi bebas secara live, cukup ubah argumen string pada `validate_infix(...)`, `validate_postfix(...)`, atau `show_both(...)` lalu tekan `Shift + Enter`.
 
----
+----
 
 ## 6. Contoh Hasil Pengujian & Tabel Trace
 
