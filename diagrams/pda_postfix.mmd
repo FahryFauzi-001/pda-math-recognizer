@@ -1,0 +1,20 @@
+stateDiagram-v2
+    direction LR
+
+    state "q0 (Read Token)" as q0
+    state "q_pop (Helper Cek Operand ke-2)" as q_pop
+    state "q_check (Helper Cek Tepat 1 Operand)" as q_check
+    state "q_acc (Accept)" as q_acc
+
+    [*] --> q0
+
+    q0 --> q0 : PO-01 | id, Z0 / E Z0
+    q0 --> q0 : PO-02 | id, E / E E
+
+    q0 --> q_pop : PO-03 | op, E / ε
+    q_pop --> q0 : PO-04 | ε, E / E
+
+    q0 --> q_check : PO-05 | ε, E / ε
+    q_check --> q_acc : PO-06 | ε, Z0 / Z0
+
+    q_acc --> [*]
