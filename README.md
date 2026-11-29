@@ -5,7 +5,7 @@ Implementasi **Pushdown Automaton (PDA)** sebagai **automata recognizer (validat
 Seluruh pipeline dibangun secara bersih dari nol (**tanpa regex/`re` dan tanpa `eval()`**):
 `Input String → Lexer Manual → Engine PDA (Infix / Postfix) → ACCEPTED / REJECTED + Tabel Trace`
 
-**Link Repository:** https://github.com/FahryFauzi-001/pda-math-recognizer
+**Link Canva:** (https://canva.link/8gwyixjdg24my6w)
 
 ---
 
