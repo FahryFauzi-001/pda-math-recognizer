@@ -9,12 +9,13 @@ Seluruh pipeline dibangun secara bersih dari nol (**tanpa regex/`re` dan tanpa `
 
 ## 1. Anggota Kelompok
 
-| No | Nama Lengkap | NIM | Peran / Kontribusi |
-| :-: | :--- | :--- | :--- |
-| 1 | *[Isi Nama Anggota 1]* | *[Isi NIM 1]* | Desain Formal PDA & Diagram |
-| 2 | *[Isi Nama Anggota 2]* | *[Isi NIM 2]* | Implementasi Lexer Manual & Engine PDA |
-| 3 | *[Isi Nama Anggota 3]* | *[Isi NIM 3]* | Unit Testing & Edge Cases |
-| 4 | *[Isi Nama Anggota 4]* | *[Isi NIM 4]* | Demo Notebook, Dokumentasi, & Laporan |
+| No | Nama Lengkap | NIM |
+| :-: | :--- | :--- |
+| 1 | Fernandes | 2802396644 |
+| 2 | Muhammad Fahry Fauzi | 2802534222 |
+| 3 | Billy Ananda Arianto | 2802478096 |
+| 4 | Nathanael Calvin | 2802399835 |
+| 5 | Jeremy Karsten Setiady | 2802408764 |
 
 ---
 
@@ -128,7 +129,7 @@ pda-math-recognizer/
 ├── automata.py              # Lexer manual (tanpa regex/eval) + Engine PDA Infix & Postfix
 ├── test_automata.py         # Unit test kasus valid, invalid, edge cases, & lintas notasi
 ├── demo_automata.ipynb      # Notebook demo (widget input + tabel trace)
-├── requirements.txt         # Dependensi minimal untuk notebook interaktif
+├── requirements.txt         # Dependensi minimal untuk notebook demo
 ├── diagrams/                # Diagram PDA (PNG, SVG, & Mermaid .mmd)
 ├── screenshots/             # Folder penyimpanan screenshot untuk lampiran laporan PDF
 ├── README.md                # Dokumentasi lengkap repositori
@@ -141,7 +142,7 @@ pda-math-recognizer/
 
 ### Prasyarat
 - **Python 3.10+** (core program `automata.py` dan `test_automata.py` hanya menggunakan *Python standard library*, tanpa dependensi eksternal).
-- Untuk menjalankan notebook interaktif (`demo_automata.ipynb`), pasang dependensi minimal dari `requirements.txt`:
+- Untuk menjalankan notebook demo (`demo_automata.ipynb`), pasang dependensi minimal dari `requirements.txt`:
 
 ```powershell
 py -m pip install -r requirements.txt
