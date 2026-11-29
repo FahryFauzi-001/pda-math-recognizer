@@ -25,9 +25,9 @@ Seluruh pipeline dibangun secara bersih dari nol (**tanpa regex/`re` dan tanpa `
 
 ### Notasi & Scope Bahasa
 - **Notasi yang dikenali:** **Infix** (contoh: `(a + b) * c`) dan **Postfix / RPN** (contoh: `a b + c *`).
-- **Alfabet Terminal:** $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$
+- **Alfabet Terminal:** $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$
   - `id`: abstraksi token untuk operand (variabel/identifier seperti `a`, `x1`, `var_2` serta bilangan integer/desimal seperti `12`, `3.5`).
-  - Operator biner: $\text{op} \in \{+, -, *, /, \hat{}\}$ (**tanpa operator unary**).
+  - Operator biner: $\text{op} \in \lbrace +, -, *, /, \hat{} \rbrace$ (**tanpa operator unary**).
   - Tanda kurung `(` dan `)`: **hanya valid pada Infix** dan otomatis ditolak pada Postfix.
 
 ### Mengapa Pushdown Automaton (PDA), bukan DFA/NFA?
@@ -44,23 +44,23 @@ Spesifikasi lengkap beserta verifikasi manual seluruh *edge cases* terdokumentas
 
 #### PDA Infix — $M_{\text{infix}}$
 $$M_{\text{infix}} = (Q_{\text{in}}, \Sigma, \Gamma_{\text{in}}, \delta_{\text{in}}, q_0, Z_0, F_{\text{in}})$$
-- $Q_{\text{in}} = \{q_0, q_1, q_{\text{acc}}\}$ ($q_0$: *expect operand*, $q_1$: *expect operator / `)` / akhir input*, $q_{\text{acc}}$: *accept state*)
-- $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$
-- $\Gamma_{\text{in}} = \{Z_0, P\}$ ($Z_0$: dasar stack, $P$: penanda kurung buka `(`)
-- State awal: $q_0$, simbol awal stack: $Z_0$, state penerima: $F_{\text{in}} = \{q_{\text{acc}}\}$
+- $Q_{\text{in}} = \lbrace q_0, q_1, q_{\text{acc}} \rbrace$ ($q_0$: *expect operand*, $q_1$: *expect operator / `)` / akhir input*, $q_{\text{acc}}$: *accept state*)
+- $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$
+- $\Gamma_{\text{in}} = \lbrace Z_0, P \rbrace$ ($Z_0$: dasar stack, $P$: penanda kurung buka `(`)
+- State awal: $q_0$, simbol awal stack: $Z_0$, state penerima: $F_{\text{in}} = \lbrace q_{\text{acc}} \rbrace$
 
 #### PDA Postfix — $M_{\text{postfix}}$
 $$M_{\text{postfix}} = (Q_{\text{post}}, \Sigma, \Gamma_{\text{post}}, \delta_{\text{post}}, q_0, Z_0, F_{\text{post}})$$
-- $Q_{\text{post}} = \{q_0, q_{\text{pop}}, q_{\text{check}}, q_{\text{acc}}\}$ ($q_0$: baca token, $q_{\text{pop}}$: helper cek operand ke-2, $q_{\text{check}}$: helper cek tepat 1 operand di akhir input, $q_{\text{acc}}$: *accept state*)
-- $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$ (`(` dan `)` tidak memiliki transisi di $\delta_{\text{post}}$)
-- $\Gamma_{\text{post}} = \{Z_0, E\}$ ($Z_0$: dasar stack, $E$: penanda 1 operand / hasil sub-ekspresi)
-- State awal: $q_0$, simbol awal stack: $Z_0$, state penerima: $F_{\text{post}} = \{q_{\text{acc}}\}$
+- $Q_{\text{post}} = \lbrace q_0, q_{\text{pop}}, q_{\text{check}}, q_{\text{acc}} \rbrace$ ($q_0$: baca token, $q_{\text{pop}}$: helper cek operand ke-2, $q_{\text{check}}$: helper cek tepat 1 operand di akhir input, $q_{\text{acc}}$: *accept state*)
+- $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$ (`(` dan `)` tidak memiliki transisi di $\delta_{\text{post}}$)
+- $\Gamma_{\text{post}} = \lbrace Z_0, E \rbrace$ ($Z_0$: dasar stack, $E$: penanda 1 operand / hasil sub-ekspresi)
+- State awal: $q_0$, simbol awal stack: $Z_0$, state penerima: $F_{\text{post}} = \lbrace q_{\text{acc}} \rbrace$
 
 ---
 
-### 3.2 Tabel Transisi Lengkap $\delta(\text{state}, \text{input}, \text{stack\_top}) \to (\text{next\_state}, \text{stack\_push})$
+### 3.2 Tabel Transisi Lengkap δ(state, input, stack_top) → (next_state, stack_push)
 
-> **Konvensi:** Setiap transisi hanya membaca **1 simbol puncak stack**. Simbol paling kiri pada `Stack Push` adalah puncak stack baru (TOP), $\varepsilon$ berarti *pop*, dan $\text{op} \in \{+, -, *, /, \hat{}\}$. Kombinasi di luar tabel otomatis **REJECTED**.
+> **Konvensi:** Setiap transisi hanya membaca **1 simbol puncak stack**. Simbol paling kiri pada `Stack Push` adalah puncak stack baru (TOP), $\varepsilon$ berarti *pop*, dan $\text{op} \in \lbrace +, -, *, /, \hat{} \rbrace$. Kombinasi di luar tabel otomatis **REJECTED**.
 
 #### Tabel Transisi PDA Infix ($\delta_{\text{in}}$ — 8 kelompok aturan / 16 entri)
 
@@ -228,6 +228,6 @@ Sesuai ketentuan keterbukaan penggunaan AI dalam pengerjaan tugas, bantuan AI di
 
 | No | Tahap | Peran Kelompok & Ringkasan Prompt | Output & Verifikasi Kelompok | File Screenshot |
 | :-: | :--- | :--- | :--- | :--- |
-| 1 | Penyampaian Ide & Formalisasi Desain PDA | Kelompok menentukan ide & batasan sistem (PDA Infix & Postfix, operator biner `+ - * / ^` tanpa unary, $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$, peran stack, tanpa regex/eval) lalu meminta penyusunan 7-tuple, tabel transisi $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid | Diverifikasi kesesuaian aturan 1-simbol puncak stack & helper state (`q_pop`, `q_check`) pada `DESIGN.md` serta diagram di `diagrams/` | `screenshots/01_ide_dan_desain.png` |
+| 1 | Penyampaian Ide & Formalisasi Desain PDA | Kelompok menentukan ide & batasan sistem (PDA Infix & Postfix, operator biner `+ - * / ^` tanpa unary, $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$, peran stack, tanpa regex/eval) lalu meminta penyusunan 7-tuple, tabel transisi $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid | Diverifikasi kesesuaian aturan 1-simbol puncak stack & helper state (`q_pop`, `q_check`) pada `DESIGN.md` serta diagram di `diagrams/` | `screenshots/01_ide_dan_desain.png` |
 | 2 | Pembuatan Struktur Proyek | Kelompok memberikan rancangan pohon direktori proyek `pda-math-recognizer/` dan spesifikasi grammar/token, lalu meminta pembuatan kerangka struktur folder dan file sesuai desain | Diverifikasi susunan folder (`automata.py`, `test_automata.py`, `demo_automata.ipynb`, `diagrams/`, `screenshots/`) sesuai rencana | `screenshots/02_struktur_proyek.png` |
 | 3 | Generasi Kode Program, Unit Test, & Demo | Meminta implementasi lexer manual + engine PDA 1-to-1 dengan `DESIGN.md` (`automata.py`), unit test (`test_automata.py`), serta notebook demo (`demo_automata.ipynb` & `requirements.txt`) | Diverifikasi bebas `re`/`eval` (AST check), 18/18 unit test PASS, dan 11 cell notebook berjalan 0 error (*Run All*) | `screenshots/03_generasi_kode_dan_demo.png` |

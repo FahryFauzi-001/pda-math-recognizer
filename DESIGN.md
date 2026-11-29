@@ -13,9 +13,9 @@ Pengenalan ekspresi matematika **Infix** (dengan tanda kurung bersarang tak terb
 $$\text{Input String} \longrightarrow \text{Lexer Manual (tanpa regex/eval)} \longrightarrow \text{PDA (Infix / Postfix)} \longrightarrow \text{ACCEPTED / REJECTED + Tabel Trace}$$
 
 - **Alfabet Terminal Global:**
-  $$\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$$
+  $$\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$$
   - `id`: token abstraksi dari lexer untuk operand (variabel/identifier seperti `a`, `x1`, serta bilangan integer/desimal seperti `42`, `3.14`).
-  - Operator biner: $\text{op} \in \{+, -, *, /, \hat{}\}$ (**tanpa operator unary**).
+  - Operator biner: $\text{op} \in \lbrace +, -, *, /, \hat{} \rbrace$ (**tanpa operator unary**).
   - Delimiter kurung: `(`, `)` — **hanya valid pada PDA Infix** dan **ditolak pada PDA Postfix**.
   - Spasi/whitespace diabaikan oleh lexer sebagai pemisah token. Karakter ilegal (di luar aturan leksikal) ditolak pada tahap lexer sebelum mencapai PDA.
 
@@ -38,13 +38,13 @@ $$M_{\text{infix}} = (Q_{\text{in}}, \Sigma, \Gamma_{\text{in}}, \delta_{\text{i
 
 | Komponen | Definisi | Keterangan |
 | :--- | :--- | :--- |
-| $Q_{\text{in}}$ | $\{q_0, q_1, q_{\text{acc}}\}$ | $q_0$: *expect operand* (`id` atau `(`); $q_1$: *expect operator / `)` / akhir input*; $q_{\text{acc}}$: *accept state* |
-| $\Sigma$ | $\{\text{id}, +, -, *, /, \hat{}, (, )\}$ | Alfabet terminal ekspresi matematika |
-| $\Gamma_{\text{in}}$ | $\{Z_0, P\}$ | $Z_0$: penanda dasar stack; $P$: penanda kurung buka `(` yang belum ditutup |
-| $\delta_{\text{in}}$ | $Q_{\text{in}} \times (\Sigma \cup \{\varepsilon\}) \times \Gamma_{\text{in}} \to \mathcal{P}(Q_{\text{in}} \times \Gamma_{\text{in}}^*)$ | Fungsi transisi lengkap pada Bagian 2.1 |
+| $Q_{\text{in}}$ | $\lbrace q_0, q_1, q_{\text{acc}} \rbrace$ | $q_0$: *expect operand* (`id` atau `(`); $q_1$: *expect operator / `)` / akhir input*; $q_{\text{acc}}$: *accept state* |
+| $\Sigma$ | $\lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$ | Alfabet terminal ekspresi matematika |
+| $\Gamma_{\text{in}}$ | $\lbrace Z_0, P \rbrace$ | $Z_0$: penanda dasar stack; $P$: penanda kurung buka `(` yang belum ditutup |
+| $\delta_{\text{in}}$ | $Q_{\text{in}} \times (\Sigma \cup \lbrace \varepsilon \rbrace) \times \Gamma_{\text{in}} \to \mathcal{P}(Q_{\text{in}} \times \Gamma_{\text{in}}^*)$ | Fungsi transisi lengkap pada Bagian 2.1 |
 | $q_0$ | $q_0$ | State awal (mulai dengan mengharapkan operand atau kurung buka) |
 | $Z_0$ | $Z_0$ | Simbol awal stack |
-| $F_{\text{in}}$ | $\{q_{\text{acc}}\}$ | Himpunan state penerima |
+| $F_{\text{in}}$ | $\lbrace q_{\text{acc}} \rbrace$ | Himpunan state penerima |
 
 ---
 
@@ -54,19 +54,19 @@ $$M_{\text{postfix}} = (Q_{\text{post}}, \Sigma, \Gamma_{\text{post}}, \delta_{\
 
 | Komponen | Definisi | Keterangan |
 | :--- | :--- | :--- |
-| $Q_{\text{post}}$ | $\{q_0, q_{\text{pop}}, q_{\text{check}}, q_{\text{acc}}\}$ | $q_0$: baca token (`id`/`op`); $q_{\text{pop}}$: helper cek operand ke-2 saat baca operator biner; $q_{\text{check}}$: helper validasi tepat 1 operand di akhir input; $q_{\text{acc}}$: *accept state* |
-| $\Sigma$ | $\{\text{id}, +, -, *, /, \hat{}, (, )\}$ | Alfabet terminal global (`(` dan `)` tidak memiliki transisi di $\delta_{\text{post}}$ sehingga otomatis ditolak) |
-| $\Gamma_{\text{post}}$ | $\{Z_0, E\}$ | $Z_0$: penanda dasar stack; $E$: penanda 1 operand / hasil sub-ekspresi yang tersedia di stack |
-| $\delta_{\text{post}}$ | $Q_{\text{post}} \times (\Sigma \cup \{\varepsilon\}) \times \Gamma_{\text{post}} \to \mathcal{P}(Q_{\text{post}} \times \Gamma_{\text{post}}^*)$ | Fungsi transisi lengkap pada Bagian 2.2 |
+| $Q_{\text{post}}$ | $\lbrace q_0, q_{\text{pop}}, q_{\text{check}}, q_{\text{acc}} \rbrace$ | $q_0$: baca token (`id`/`op`); $q_{\text{pop}}$: helper cek operand ke-2 saat baca operator biner; $q_{\text{check}}$: helper validasi tepat 1 operand di akhir input; $q_{\text{acc}}$: *accept state* |
+| $\Sigma$ | $\lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$ | Alfabet terminal global (`(` dan `)` tidak memiliki transisi di $\delta_{\text{post}}$ sehingga otomatis ditolak) |
+| $\Gamma_{\text{post}}$ | $\lbrace Z_0, E \rbrace$ | $Z_0$: penanda dasar stack; $E$: penanda 1 operand / hasil sub-ekspresi yang tersedia di stack |
+| $\delta_{\text{post}}$ | $Q_{\text{post}} \times (\Sigma \cup \lbrace \varepsilon \rbrace) \times \Gamma_{\text{post}} \to \mathcal{P}(Q_{\text{post}} \times \Gamma_{\text{post}}^*)$ | Fungsi transisi lengkap pada Bagian 2.2 |
 | $q_0$ | $q_0$ | State awal (membaca aliran token Postfix) |
 | $Z_0$ | $Z_0$ | Simbol awal stack |
-| $F_{\text{post}}$ | $\{q_{\text{acc}}\}$ | Himpunan state penerima |
+| $F_{\text{post}}$ | $\lbrace q_{\text{acc}} \rbrace$ | Himpunan state penerima |
 
 ---
 
-## 2. Tabel Transisi Lengkap $\delta(\text{state}, \text{input}, \text{stack\_top}) \to (\text{next\_state}, \text{stack\_push})$
+## 2. Tabel Transisi Lengkap δ(state, input, stack_top) → (next_state, stack_push)
 
-> **Catatan Notasi Operator:** Untuk keterbacaan tabel, $\text{op}$ merepresentasikan 5 simbol operator biner secara terpisah: $\text{op} \in \{+, -, *, /, \hat{}\}$. Pada implementasi kode, masing-masing simbol operator memiliki entri transisi sendiri yang identik dengan baris $\text{op}$ terkait.
+> **Catatan Notasi Operator:** Untuk keterbacaan tabel, $\text{op}$ merepresentasikan 5 simbol operator biner secara terpisah: $\text{op} \in \lbrace +, -, *, /, \hat{} \rbrace$. Pada implementasi kode, masing-masing simbol operator memiliki entri transisi sendiri yang identik dengan baris $\text{op}$ terkait.
 
 ### 2.1 Tabel Transisi PDA Infix ($\delta_{\text{in}}$)
 
@@ -113,7 +113,7 @@ $$M_{\text{postfix}} = (Q_{\text{post}}, \Sigma, \Gamma_{\text{post}}, \delta_{\
 
 ## 3. Verifikasi Manual terhadap Edge Cases
 
-Format jejak ringkas: $(q, \text{sisa\_input}, \text{stack\_top\_ke\_bawah})$.
+Format jejak ringkas: `(q, sisa_input, stack_top_ke_bawah)`.
 
 ### 3.1 Verifikasi PDA Infix ($M_{\text{infix}}$)
 
