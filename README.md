@@ -2,38 +2,37 @@
 
 Implementasi **Lexer manual** (tanpa `regex` maupun `eval`) dan **Pushdown Automaton (PDA)** untuk mengenali validitas sintaksis ekspresi matematika dalam notasi **Infix** dan **Postfix (RPN)**, lengkap dengan trace eksekusi step-by-step.
 
-> **Status Proyek:** Tahap inisialisasi kerangka repositori (pengerjaan bertahap per prompt).
-
 ## Struktur Repositori
 
 ```text
 pda-math-recognizer/
+├── DESIGN.md                # Definisi formal 7-tuple, tabel transisi δ, & diagram Mermaid PDA
 ├── automata.py              # Lexer manual (tanpa regex/eval) + Engine PDA Infix & Postfix
 ├── test_automata.py         # Unit test kasus valid, invalid, edge cases, & lintas notasi
 ├── demo_automata.ipynb      # Notebook demo interaktif (widget input + tabel trace)
 ├── diagrams/                # Diagram PDA (Mermaid + PNG/SVG)
-├── screenshots/             # Folder penyimpanan screenshot prompt & hasil (untuk PDF)
-├── README.md                # Dokumentasi lengkap repo (selaras dengan isi laporan)
-└── laporan_pda_automata.pdf # Laporan akhir (dibuat di Prompt 5 / tahap akhir)
+├── screenshots/             # Folder penyimpanan screenshot demo & hasil pengujian
+├── README.md                # Dokumentasi repositori
+└── laporan_pda_automata.pdf # Laporan akhir tugas Teori Bahasa dan Automata
 ```
 
-## Spesifikasi Grammar & Token (Rencana)
+## Spesifikasi Grammar & Token
 
-- **Operand:**
+- **Alfabet Terminal:** $\Sigma = \{\text{id}, +, -, *, /, \hat{}, (, )\}$
+- **Operand (`id`):**
   - Bilangan integer (contoh: `0`, `42`) dan desimal (contoh: `3.14`, `0.5`)
-  - Variabel / identifier opsional (contoh: `x`, `y1`)
-- **Operator:** `+`, `-`, `*`, `/`, `^`
-- **Delimiters (Infix):** tanda kurung `(` dan `)`
+  - Variabel / identifier (contoh: `a`, `x1`, `var_2`)
+- **Operator Biner:** `+`, `-`, `*`, `/`, `^` (tanpa operator unary)
+- **Delimiter (khusus Infix):** tanda kurung `(` dan `)` — ditolak pada notasi Postfix
 - **Notasi yang Didukung:**
-  - **Infix** — validasi urutan operand/operator dan keseimbangan tanda kurung via stack PDA
-  - **Postfix (RPN)** — validasi struktur operand/operator via stack PDA
+  - **Infix** — validasi urutan operand/operator dan keseimbangan tanda kurung melalui stack PDA
+  - **Postfix (RPN)** — validasi ketersediaan operand untuk operator biner dan sisa tepat 1 operand di akhir input melalui stack PDA
 - **Trace Eksekusi:** pencatatan step-by-step untuk setiap transisi PDA
 
-## Tahapan Pengerjaan
+## Progres Pengembangan
 
-- [x] Inisialisasi struktur folder & file placeholder
-- [ ] Implementasi Lexer manual & Engine PDA Infix/Postfix (`automata.py`)
-- [ ] Pembuatan Unit Test lengkap (`test_automata.py`)
-- [ ] Pembuatan Diagram PDA (`diagrams/`)
-- [ ] Pembuatan Notebook Demo Interaktif (`demo_automata.ipynb`)
-- [ ] Penyusunan dokumentasi akhir (`README.md`) & laporan (`laporan_pda_automata.pdf`)
+- [x] Desain formal 7-tuple, tabel transisi $\delta$, dan diagram PDA (`DESIGN.md`, `diagrams/`)
+- [x] Implementasi Lexer manual & Engine PDA Infix/Postfix (`automata.py`)
+- [x] Unit test lengkap valid, invalid, edge cases, & lintas notasi (`test_automata.py`)
+- [ ] Notebook demo interaktif (`demo_automata.ipynb`)
+- [ ] Dokumentasi akhir & laporan (`laporan_pda_automata.pdf`)
