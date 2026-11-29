@@ -1,6 +1,6 @@
 # PDA Math Recognizer (Infix & Postfix)
 
-Implementasi **Pushdown Automaton (PDA)** sebagai **automata recognizer (validator sintaksis)** — bukan kalkulator — untuk mengenali validitas ekspresi matematika dalam notasi **Infix** dan **Postfix (Reverse Polish Notation / RPN)**.
+Implementasi **Pushdown Automaton (PDA)** sebagai **automata recognizer (validator sintaksis)** (bukan kalkulator) untuk mengenali validitas ekspresi matematika dalam notasi **Infix** dan **Postfix (Reverse Polish Notation / RPN)**.
 
 Seluruh pipeline dibangun secara bersih dari nol (**tanpa regex/`re` dan tanpa `eval()`**):
 `Input String → Lexer Manual → Engine PDA (Infix / Postfix) → ACCEPTED / REJECTED + Tabel Trace`
