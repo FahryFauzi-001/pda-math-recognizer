@@ -218,7 +218,7 @@ Jalankan seluruh cell dari atas ke bawah (*Run All*). Untuk menguji ekspresi beb
 
 > **Alasan:** Operator `*` tidak valid di state `q0` (diharapkan operand atau `(`; operator berurutan tidak diizinkan).
 
----
+----
 
 ## 7. Lampiran Penggunaan AI
 
