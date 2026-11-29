@@ -133,9 +133,7 @@ pda-math-recognizer/
 ├── demo_automata.ipynb      # Notebook demo (widget input + tabel trace)
 ├── requirements.txt         # Dependensi minimal untuk notebook demo
 ├── diagrams/                # Diagram PDA (PNG, SVG, & Mermaid .mmd)
-├── screenshots/             # Folder penyimpanan screenshot untuk lampiran laporan PDF
-├── README.md                # Dokumentasi lengkap repositori
-└── laporan_pda_automata.pdf # Laporan akhir tugas Teori Bahasa dan Automata
+└── README.md                # Dokumentasi lengkap repositori
 ```
 
 ---
@@ -224,10 +222,11 @@ Jalankan seluruh cell dari atas ke bawah (*Run All*). Bagian akhir menyediakan w
 
 ## 7. Lampiran Penggunaan AI
 
-Sesuai ketentuan keterbukaan penggunaan AI dalam pengerjaan tugas, bantuan AI difokuskan pada formalisasi desain dari ide kelompok, inisialisasi struktur proyek, serta generasi kode program dan pengujian. Penyusunan dokumentasi `README.md` dan laporan akhir `laporan_pda_automata.pdf` dilakukan secara mandiri oleh kelompok berdasarkan hasil verifikasi tersebut. Bukti tangkapan layar (*screenshot*) tiap tahap disimpan di folder [screenshots/](screenshots/README.md).
+Sesuai ketentuan keterbukaan penggunaan AI dalam pengerjaan tugas, bantuan AI difokuskan pada formalisasi desain dari ide kelompok, generasi kode program & unit test, notebook demo, serta ekspor diagram state PDA. Penyusunan dokumentasi `README.md` dan laporan akhir dilakukan secara mandiri oleh kelompok berdasarkan hasil verifikasi tersebut. Daftar prompt lengkap beserta tangkapan layar (*screenshot*) bukti hasil terlampir langsung pada dokumen `laporan_pda_automata.pdf`.
 
-| No | Tahap | Peran Kelompok & Ringkasan Prompt | Output & Verifikasi Kelompok | File Screenshot |
-| :-: | :--- | :--- | :--- | :--- |
-| 1 | Penyampaian Ide & Formalisasi Desain PDA | Kelompok menentukan ide & batasan sistem (PDA Infix & Postfix, operator biner `+ - * / ^` tanpa unary, $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$, peran stack, tanpa regex/eval) lalu meminta penyusunan 7-tuple, tabel transisi $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid | Diverifikasi kesesuaian aturan 1-simbol puncak stack & helper state (`q_pop`, `q_check`) pada `DESIGN.md` serta diagram di `diagrams/` | `screenshots/01_ide_dan_desain.png` |
-| 2 | Pembuatan Struktur Proyek | Kelompok memberikan rancangan pohon direktori proyek `pda-math-recognizer/` dan spesifikasi grammar/token, lalu meminta pembuatan kerangka struktur folder dan file sesuai desain | Diverifikasi susunan folder (`automata.py`, `test_automata.py`, `demo_automata.ipynb`, `diagrams/`, `screenshots/`) sesuai rencana | `screenshots/02_struktur_proyek.png` |
-| 3 | Generasi Kode Program, Unit Test, & Demo | Meminta implementasi lexer manual + engine PDA 1-to-1 dengan `DESIGN.md` (`automata.py`), unit test (`test_automata.py`), serta notebook demo (`demo_automata.ipynb` & `requirements.txt`) | Diverifikasi bebas `re`/`eval` (AST check), 18/18 unit test PASS, dan 11 cell notebook berjalan 0 error (*Run All*) | `screenshots/03_generasi_kode_dan_demo.png` |
+| No | Tahap | Peran Kelompok & Ringkasan Prompt | Output & Verifikasi Kelompok |
+| :-: | :--- | :--- | :--- |
+| 1 | Desain Formal PDA & Tabel Transisi | Kelompok menetapkan ide & keputusan desain (PDA Infix & Postfix, operator biner `+ - * / ^` tanpa unary, $\Sigma = \lbrace \text{id}, +, -, *, /, \hat{}, (, ) \rbrace$, peran stack, tanpa regex/eval) lalu meminta penyusunan 7-tuple, tabel transisi $\delta$, verifikasi manual 16 *edge cases*, dan diagram Mermaid | Diverifikasi kesesuaian aturan 1-simbol puncak stack & helper state (`q_pop`, `q_check`) pada `DESIGN.md` |
+| 2 | Implementasi Core & Unit Test | Meminta implementasi lexer manual (tanpa `re`/`eval`), engine PDA 1-to-1 dengan `DESIGN.md` (`automata.py`), dan unit test komprehensif (`test_automata.py`) | Diverifikasi bebas `re`/`eval` (AST check) dan 18/18 unit test PASS (`py -m unittest -v test_automata.py`) |
+| 3 | Pembuatan Notebook Demo | Meminta pembuatan `demo_automata.ipynb` (ringkasan konsep, perbandingan otomatis, step-by-step trace, widget `ipywidgets`, & fallback `input()`) serta `requirements.txt` | Diverifikasi seluruh 11 cell berjalan 0 error (*Run All*) dan tabel trace tampil rapi |
+| 4 | Generasi Diagram State PDA | Meminta generasi 2 gambar diagram state PDA (`diagrams/pda_infix.png` & `diagrams/pda_postfix.png`) 300 DPI sesuai `DESIGN.md` dengan notasi buku teks PDA & bebas tumpuk | Diverifikasi visual kedua PNG terbaca jelas pada Dark/Light Mode & seluruh aturan `IN-01`–`IN-08` serta `PO-01`–`PO-06` akurat |
