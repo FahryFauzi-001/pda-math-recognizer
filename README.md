@@ -65,7 +65,7 @@ pda-math-recognizer/
 ```bash
 python automata.py
 ```
-*(Di Windows jika menggunakan launcher `py`, jalankan `py automata.py`.)*
+*(Di Windows jika menggunakan launcher `py`, jalankan `py automata.py`. Program akan otomatis menguji 13 ekspresi uji Infix & Postfix beserta tabel trace stack-nya.)*
 
 ---
 

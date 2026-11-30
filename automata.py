@@ -172,5 +172,21 @@ def validate_both(expr: str, show_table: bool = True) -> dict:
 
 # --- Contoh Menjalankan Program ---
 if __name__ == "__main__":
-    print(validate_both("(a + b) * c"))
-    print(validate_both("a b + c *"))
+    daftar_ekspresi = [
+        "a + b",
+        "(a + b) * c",
+        "((a + b))",
+        "()",
+        "(a + b",
+        "a + * b",
+        "a b +",
+        "a b + c *",
+        "a",
+        "a b",
+        "a +",
+        "(a b +)",
+        "",
+    ]
+
+    for expr in daftar_ekspresi:
+        print(validate_both(expr))
