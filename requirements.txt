@@ -1,5 +1,0 @@
-# Dependensi minimal untuk menjalankan notebook demo (demo_automata.ipynb).
-# Core program (automata.py) dan unit test (test_automata.py) hanya memakai Python standard library.
-jupyter>=1.0.0
-ipywidgets>=8.0.0
-pandas>=2.0.0
