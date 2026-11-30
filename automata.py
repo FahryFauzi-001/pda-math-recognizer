@@ -157,7 +157,8 @@ def validate_postfix(expr: str, show_table: bool = True) -> bool:
         return True
 
     if show_table:
-        print_row("END", "ε (habis)", "q0", "DITOLAK (sisa > 1 E)", stack)
+        pesan = "DITOLAK (input kosong)" if stack == ["Z0"] else "DITOLAK (sisa > 1 E)"
+        print_row("END", "ε (habis)", "q0", pesan, stack)
     return False
 
 # 4. PENGUJIAN KEDUA NOTASI SEKALIGUS
