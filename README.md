@@ -18,6 +18,7 @@ Program dibangun tanpa library `re` (regex), tanpa `eval()`, dan tanpa dependens
 | 3 | Billy Ananda Arianto | 2802478096 |
 | 4 | Nathanael Calvin | 2802399835 |
 | 5 | Jeremy Karsten Setiady | 2802408764 |
+| 6 | Nara Samuel Parmonangan Sianturi | 2802524101 |
 
 ---
 
